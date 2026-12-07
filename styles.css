@@ -1,0 +1,275 @@
+:root {
+    --primary: #6d28d9;
+    --primary-dark: #4c1d95;
+    --accent: #a78bfa;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --background: #f5f3ff;
+    --surface: #ffffff;
+    --border: #e5e7eb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    color: var(--text);
+    background: var(--background);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.65;
+}
+
+body > header,
+main,
+body > footer {
+    max-width: 980px;
+    margin-inline: auto;
+}
+
+body > header {
+    margin-top: 32px;
+    padding: 40px;
+    color: white;
+    border-radius: 18px 18px 0 0;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    text-align: center;
+}
+
+body > header h1 {
+    margin: 0 0 6px;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.15;
+}
+
+body > header > p {
+    margin-top: 0;
+    color: #ede9fe;
+}
+
+body > header img {
+    display: block;
+    width: 180px;
+    height: 180px;
+    margin: 24px auto 18px;
+    object-fit: cover;
+    border: 6px solid rgba(255, 255, 255, 0.85);
+    border-radius: 50%;
+    box-shadow: 0 12px 30px rgba(46, 16, 101, 0.35);
+}
+
+nav h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 12px;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    text-decoration: none;
+    transition: background 180ms ease, transform 180ms ease;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+    background: rgba(255, 255, 255, 0.18);
+    transform: translateY(-2px);
+}
+
+#print-cv {
+    margin-top: 18px;
+    padding: 10px 18px;
+    color: var(--primary-dark);
+    background: white;
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#print-cv:hover {
+    background: #ede9fe;
+}
+
+main {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 30px;
+    background: var(--surface);
+    box-shadow: 0 18px 50px rgba(76, 29, 149, 0.12);
+}
+
+main section {
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    scroll-margin-top: 20px;
+}
+
+main section h2 {
+    margin-top: 0;
+    color: var(--primary-dark);
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 8px;
+}
+
+main section h3 {
+    color: var(--primary);
+}
+
+main ul,
+main ol {
+    padding-left: 22px;
+}
+
+main li {
+    margin-bottom: 8px;
+}
+
+a {
+    color: var(--primary);
+}
+
+a:hover {
+    color: var(--primary-dark);
+}
+
+body > footer {
+    margin-bottom: 32px;
+    padding: 18px 30px;
+    color: var(--muted);
+    background: var(--surface);
+    border-radius: 0 0 18px 18px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+body > footer p {
+    margin: 4px 0;
+}
+
+@media (max-width: 760px) {
+    body > header {
+        margin: 0;
+        border-radius: 0;
+    }
+
+    body > header,
+    main,
+    body > footer {
+        max-width: none;
+    }
+
+    main {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+
+    nav ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    nav a {
+        justify-content: center;
+        font-size: 0.9rem;
+    }
+
+    body > footer {
+        margin-bottom: 0;
+        border-radius: 0;
+    }
+}
+
+@media (max-width: 420px) {
+    body > header {
+        padding: 28px 16px;
+    }
+
+    body > header img {
+        width: 150px;
+        height: 150px;
+    }
+
+    nav ul {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    :root {
+        --text: #000000;
+    }
+
+    body {
+        background: white;
+        font-size: 11pt;
+    }
+
+    body > header,
+    main,
+    body > footer {
+        max-width: none;
+        margin: 0;
+        box-shadow: none;
+    }
+
+    body > header {
+        padding: 20px;
+        color: black;
+        background: white;
+        border-bottom: 3px solid var(--primary);
+    }
+
+    body > header img {
+        width: 120px;
+        height: 120px;
+        border: 2px solid var(--primary);
+        box-shadow: none;
+    }
+
+    nav,
+    body > footer p:first-child {
+        display: none;
+    }
+
+    main {
+        display: block;
+        padding: 10px 0;
+    }
+
+    main section {
+        break-inside: avoid;
+        margin-bottom: 12px;
+    }
+
+    body > footer {
+        border: 0;
+    }
+}

@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body id="inicio">
     <header>
@@ -28,6 +29,7 @@
                 <li><a href="#cursos"><span class="material-symbols-outlined" aria-hidden="true">language</span> Cursos e idiomas</a></li>
                 <li><a href="#contacto"><span class="material-symbols-outlined" aria-hidden="true">contact_mail</span> Contacto</a></li>
             </ul>
+            <button id="print-cv" type="button">Imprimir currículum</button>
         </nav>
     </header>
 
@@ -152,7 +154,9 @@
 
     <footer>
         <p><a href="#inicio">Volver arriba</a></p>
-        <p><small>&copy; 2026 Mishelle Anahi Ramos Ramirez</small></p>
+        <p><small>&copy; <span id="current-year">2026</span> Mishelle Anahi Ramos Ramirez</small></p>
     </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
